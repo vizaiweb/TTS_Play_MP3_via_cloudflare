@@ -1,0 +1,18 @@
+fetch('https://flat-tooth-4518.ximonlam.workers.dev/', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    text: 'apple',
+    voice: 'en-US-AvaNeural',
+    rate: '+0%'
+  })
+})
+.then(res => {
+  console.log('Status:', res.status, 'Type:', res.headers.get('content-type'));
+  return res.blob();
+})
+.then(blob => {
+  console.log('Blob size:', blob.size);
+  new Audio(URL.createObjectURL(blob)).play();
+})
+.catch(console.error);
